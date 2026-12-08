@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <title>Smart Math — Matematika</title>
+  <style>\n:root{--bg:#f5f7f8;--surface:#fff;--text:#172126;--muted:#66747a;--line:#e3e9e9;--accent:#0d9488;--accent-soft:#e1f5f2;--shadow:0 12px 34px rgba(20,45,48,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;transition:background .2s,color .2s}
+body.dark{--bg:#10191c;--surface:#182428;--text:#edf5f4;--muted:#a1b2b3;--line:#2a3a3e;--accent:#45c8b8;--accent-soft:#203c3b;--shadow:0 12px 34px rgba(0,0,0,.18)}
+button,input,select{font:inherit}button{cursor:pointer}.topbar{height:72px;padding:0 max(22px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-size:19px;font-weight:800;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:white;font-size:23px}.top-actions{display:flex;gap:8px}.small-btn,.secondary-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 13px}.container{max-width:1080px;margin:auto;padding:34px 22px 22px}.hero{padding:36px 38px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;color:var(--accent);margin:0 0 8px}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;line-height:1.12;margin:0 0 13px}.hero p{color:var(--muted);max-width:620px;margin:0}.hero-stats{display:flex;gap:38px;margin-top:28px}.hero-stats div{display:flex;flex-direction:column}.hero-stats strong{font-size:23px}.hero-stats span{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;margin:28px 0 18px;overflow-x:auto}.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:11px 17px;border-radius:11px;white-space:nowrap;font-weight:650}.tab.active{background:var(--accent);border-color:var(--accent);color:white}.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 18px}.section-head h2,.about-panel h2{font-size:25px;letter-spacing:-.6px;margin:0}.count{border-radius:30px;background:var(--accent-soft);color:var(--accent);padding:6px 12px;font-size:13px;font-weight:750}.toolbar{display:flex;gap:10px;margin-bottom:17px}.toolbar input,.toolbar select,.answer-row input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;outline:none;min-width:0}.toolbar input{flex:1}.toolbar select{max-width:230px}.toolbar input:focus,.toolbar select:focus,.answer-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formula-card{padding:16px 17px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.formula-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.formula-name{font-weight:750}.formula-category{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:20px;white-space:nowrap}.formula-expression{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;margin:13px 0 4px;overflow-wrap:anywhere}.formula-desc{font-size:13px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.practice-card{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.task-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.task-meta span:last-child{color:var(--accent);font-weight:750}.practice-card h3{font-size:clamp(23px,4vw,31px);margin:25px 0 8px;line-height:1.3}.hint{color:var(--muted);min-height:24px;font-size:14px}.answer-label{display:block;font-size:13px;font-weight:700;margin:22px 0 7px}.answer-row{display:flex;gap:9px}.answer-row input{flex:1;width:100%}.primary-btn{background:var(--accent);color:white;border:1px solid var(--accent);padding:11px 16px;border-radius:10px;font-weight:750}.secondary-btn{font-weight:650}.feedback{min-height:25px;margin-top:12px;font-size:14px;font-weight:650}.feedback.correct{color:#15956d}.feedback.wrong{color:#d97706}.task-controls{display:flex;justify-content:space-between;margin-top:23px}.progress-track{max-width:720px;height:7px;background:var(--line);border-radius:20px;margin:17px auto 10px;overflow:hidden}.progress-track div{height:100%;width:0;background:var(--accent);transition:width .2s}.muted{max-width:720px;margin:0 auto;color:var(--muted);font-size:13px}.about-panel{padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:18px}.about-panel>p:not(.eyebrow){color:var(--muted);max-width:720px}.about-note{margin-top:25px;padding:17px;border-radius:13px;background:var(--accent-soft);color:var(--text)}.about-note p{margin:5px 0 0;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:35px 0 12px}
+@media(max-width:650px){.container{padding:20px 14px}.hero{padding:26px 22px}.hero-stats{gap:20px;flex-wrap:wrap}.formula-grid{grid-template-columns:1fr}.toolbar{flex-direction:column}.toolbar select{max-width:none}.section-head h2{font-size:21px}.practice-card{padding:19px}.answer-row{flex-direction:column}.answer-row .primary-btn{width:100%}.topbar{padding:0 15px}}
+.reveal-card{cursor:pointer;transition:border-color .18s,transform .18s}
+.reveal-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.reveal-card:focus-visible,.clickable-question:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tap-hint{margin-top:10px;color:var(--accent);font-size:12px;font-weight:700}
+.clickable-question{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--accent);text-underline-offset:6px}
+\n  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">∑</span> Smart Math</a>
+    <div class="top-actions">
+      <button id="langBtn" class="small-btn" aria-label="Change language">UZ / EN</button>
+      <button id="themeBtn" class="small-btn" aria-label="Change theme">☼</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">MATEMATIKANI OSON O‘RGANING</div>
+      <h1 data-i18n="heroTitle">Bilim — eng kuchli formula.</h1>
+      <p data-i18n="heroText">Formulalarni o‘rganing, misollarni yeching va bilimingizni sinab ko‘ring.</p>
+      <div class="hero-stats">
+        <div><strong>100</strong><span data-i18n="formulaCount">ta formula</span></div>
+        <div><strong>100</strong><span data-i18n="taskCount">ta misol va masala</span></div>
+        <div><strong>2</strong><span data-i18n="languages">til</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="formulas" data-i18n="tabFormulas">Formulalar</button>
+      <button class="tab" data-tab="practice" data-i18n="tabPractice">Misol va masalalar</button>
+      <button class="tab" data-tab="about" data-i18n="tabAbout">Sayt haqida</button>
+    </nav>
+
+    <section id="formulas" class="panel active">
+      <div class="section-head">
+        <div><p class="eyebrow" data-i18n="reference">QO‘LLANMA</p><h2 data-i18n="formulasTitle">100 ta matematika formulasi</h2></div>
+        <span class="count" id="formulaTotal">100</span>
+      </div>
+      <div class="toolbar">
+        <input id="formulaSearch" type="search" data-placeholder="searchFormula" placeholder="Formula yoki mavzuni qidiring...">
+        <select id="formulaCategory" aria-label="Formula category"></select>
+      </div>
+      <div id="formulaList" class="formula-grid"></div>
+      <p id="formulaEmpty" class="empty hidden" data-i18n="empty">Hech narsa topilmadi.</p>
+    </section>
+
+    <section id="practice" class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow" data-i18n="training">MASHQ VA TAJRIBA</p><h2 data-i18n="practiceTitle">100 ta misol va masala</h2></div>
+        <span class="count" id="taskProgress">0 / 100</span>
+      </div>
+      <div class="toolbar">
+        <select id="taskType" aria-label="Task type">
+          <option value="all" data-i18n="allTasks">Barchasi</option>
+          <option value="example" data-i18n="examples">Misollar</option>
+          <option value="problem" data-i18n="problems">Masalalar</option>
+        </select>
+        <select id="taskLevel" aria-label="Difficulty">
+          <option value="all" data-i18n="allLevels">Barcha darajalar</option>
+          <option value="easy" data-i18n="easy">Oson</option>
+          <option value="medium" data-i18n="medium">O‘rta</option>
+        </select>
+      </div>
+      <div class="practice-card">
+        <div class="task-meta"><span id="taskNumber">1 / 100</span><span id="taskBadge">Misol</span></div>
+        <h3 id="taskQuestion">12 + 8 = ?</h3>
+        <p id="taskHint" class="hint"></p>
+        <label class="answer-label" for="answerInput" data-i18n="yourAnswer">Javobingiz</label>
+        <div class="answer-row">
+          <input id="answerInput" type="number" step="any" inputmode="decimal" placeholder="Javobni kiriting">
+          <button id="checkBtn" class="primary-btn" data-i18n="check">Tekshirish</button>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="task-controls">
+          <button id="prevBtn" class="secondary-btn" data-i18n="previous">← Oldingi</button>
+          <button id="nextBtn" class="primary-btn" data-i18n="next">Keyingisi →</button>
+        </div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p class="muted" data-i18n="practiceNote">Javobni kiriting va “Tekshirish” tugmasini bosing. Har bir savol uchun javob va qisqa yechim ko‘rsatiladi.</p>
+    </section>
+
+    <section id="about" class="panel about-panel">
+      <p class="eyebrow" data-i18n="aboutEyebrow">SMART MATH</p>
+      <h2 data-i18n="aboutTitle">Matematika — mantiq va izlanish.</h2>
+      <p data-i18n="aboutText">Bu saytda 100 ta asosiy formula va 100 ta mashq jamlangan. Formulalarni qidirish, mavzu bo‘yicha saralash, misol va masalalarni yechib javobni tekshirish mumkin.</p>
+      <div class="about-note"><strong data-i18n="tipTitle">Maslahat</strong><p data-i18n="tipText">Avval formulani tushunib oling, keyin unga oid misolni mustaqil yechishga harakat qiling.</p></div>
+    </section>
+    <footer>© 2026 Smart Math <span data-i18n="footer">— Bilim sari bir qadam.</span></footer>
+  </main>
+  <script>\nconst $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const translations = {
+  uz:{eyebrow:"MATEMATIKANI OSON O‘RGANING",heroTitle:"Bilim — eng kuchli formula.",heroText:"Formulalarni o‘rganing, misollarni yeching va bilimingizni sinab ko‘ring.",formulaCount:"ta formula",taskCount:"ta misol va masala",languages:"til",tabFormulas:"Formulalar",tabPractice:"Misol va masalalar",tabAbout:"Sayt haqida",reference:"QO‘LLANMA",formulasTitle:"100 ta matematika formulasi",training:"MASHQ VA TAJRIBA",practiceTitle:"100 ta misol va masala",aboutEyebrow:"SMART MATH",aboutTitle:"Matematika — mantiq va izlanish.",aboutText:"Bu saytda 100 ta asosiy formula va 100 ta mashq jamlangan. Formulalarni qidirish, mavzu bo‘yicha saralash, misol va masalalarni yechib javobni tekshirish mumkin.",tipTitle:"Maslahat",tipText:"Avval formulani tushunib oling, keyin unga oid misolni mustaqil yechishga harakat qiling.",footer:"— Bilim sari bir qadam.",searchFormula:"Formula yoki mavzuni qidiring...",empty:"Hech narsa topilmadi.",allTasks:"Barchasi",examples:"Misollar",problems:"Masalalar",allLevels:"Barcha darajalar",easy:"Oson",medium:"O‘rta",yourAnswer:"Javobingiz",check:"Tekshirish",previous:"← Oldingi",next:"Keyingisi →",practiceNote:"Javobni kiriting va “Tekshirish” tugmasini bosing. Har bir savol uchun javob va qisqa yechim ko‘rsatiladi.",example:"Misol",problem:"Masala",correct:"To‘g‘ri! Barakalla.",wrong:"Hali to‘g‘ri emas. Yana urinib ko‘ring.",solution:"To‘g‘ri javob:",hint:"Yechim"},
+  en:{eyebrow:"LEARN MATHEMATICS EASILY",heroTitle:"Knowledge is the strongest formula.",heroText:"Learn formulas, solve exercises and test your knowledge.",formulaCount:"formulas",taskCount:"exercises",languages:"languages",tabFormulas:"Formulas",tabPractice:"Exercises & problems",tabAbout:"About",reference:"REFERENCE",formulasTitle:"100 mathematics formulas",training:"PRACTICE",practiceTitle:"100 exercises and problems",aboutEyebrow:"SMART MATH",aboutTitle:"Math is logic and discovery.",aboutText:"This site includes 100 core formulas and 100 practice tasks. Search formulas, filter by topic, solve tasks and check your answers.",tipTitle:"Tip",tipText:"Understand the formula first, then try to solve a related exercise on your own.",footer:"— One step towards knowledge.",searchFormula:"Search a formula or topic...",empty:"Nothing found.",allTasks:"All tasks",examples:"Examples",problems:"Word problems",allLevels:"All levels",easy:"Easy",medium:"Medium",yourAnswer:"Your answer",check:"Check",previous:"← Previous",next:"Next →",practiceNote:"Enter your answer and press Check. Each task shows the correct answer and a short solution.",example:"Example",problem:"Problem",correct:"Correct! Well done.",wrong:"Not quite. Try again.",solution:"Correct answer:",hint:"Solution"}
+};
+let lang = localStorage.getItem("sm-lang") || "uz";
+let current = 0, answered = new Set();
+
+const formulaGroups = [
+["Arifmetika","Qo‘shish","a + b = c","Ikki son yig‘indisi."],
+["Arifmetika","Ayirish","a − b = c","Ikki son ayirmasi."],
+["Arifmetika","Ko‘paytirish","a × b = c","Ko‘paytma."],
+["Arifmetika","Bo‘lish","a ÷ b = c","Bo‘linma (b ≠ 0)."],
+["Arifmetika","Foiz","p% = p / 100","Foizni kasrga aylantirish."],
+["Arifmetika","Sonning foizi","a · p / 100","a sonining p foizi."],
+["Arifmetika","O‘rta arifmetik","(a₁ + … + aₙ) / n","Sonlar yig‘indisini ularning soniga bo‘lish."],
+["Arifmetika","Nisbat","a : b = a / b","Ikki miqdor nisbati."],
+["Arifmetika","Proporsiya","a / b = c / d","Asosiy xossa: ad = bc."],
+["Arifmetika","Daraja","aⁿ = a · a · … · a","a sonini n marta ko‘paytirish."],
+["Arifmetika","Nol daraja","a⁰ = 1","a ≠ 0 bo‘lganda."],
+["Arifmetika","Manfiy daraja","a⁻ⁿ = 1 / aⁿ","a ≠ 0."],
+["Arifmetika","Kvadrat ildiz","√(a²) = |a|","Haqiqiy sonlar uchun."],
+["Arifmetika","Kasrlarni qo‘shish","a/b + c/d = (ad + bc)/bd","Maxrajlar ko‘paytmasiga keltirish."],
+["Arifmetika","Kasrlarni ko‘paytirish","(a/b)(c/d) = ac/bd","Surat va maxrajlarni ko‘paytirish."],
+["Algebra","Chiziqli tenglama","ax + b = 0 ⇒ x = −b/a","a ≠ 0."],
+["Algebra","Kvadrat tenglama","ax² + bx + c = 0","a ≠ 0."],
+["Algebra","Diskriminant","D = b² − 4ac","Kvadrat tenglama diskriminanti."],
+["Algebra","Kvadrat tenglama ildizlari","x = (−b ± √D) / 2a","D ≥ 0 bo‘lganda."],
+["Algebra","Yig‘indi kvadrati","(a + b)² = a² + 2ab + b²","Qisqa ko‘paytirish formulasi."],
+["Algebra","Ayirma kvadrati","(a − b)² = a² − 2ab + b²","Qisqa ko‘paytirish formulasi."],
+["Algebra","Kvadratlar ayirmasi","a² − b² = (a − b)(a + b)","Qisqa ko‘paytirish formulasi."],
+["Algebra","Yig‘indi kubi","(a + b)³ = a³ + 3a²b + 3ab² + b³","Qisqa ko‘paytirish formulasi."],
+["Algebra","Ayirma kubi","(a − b)³ = a³ − 3a²b + 3ab² − b³","Qisqa ko‘paytirish formulasi."],
+["Algebra","Kublar yig‘indisi","a³ + b³ = (a + b)(a² − ab + b²)","Ko‘paytuvchilarga ajratish."],
+["Algebra","Kublar ayirmasi","a³ − b³ = (a − b)(a² + ab + b²)","Ko‘paytuvchilarga ajratish."],
+["Algebra","Darajalar ko‘paytmasi","aᵐ · aⁿ = aᵐ⁺ⁿ","Asoslar bir xil."],
+["Algebra","Darajalar bo‘linmasi","aᵐ / aⁿ = aᵐ⁻ⁿ","a ≠ 0."],
+["Algebra","Darajaning darajasi","(aᵐ)ⁿ = aᵐⁿ","Darajalar ko‘paytiriladi."],
+["Algebra","Ko‘paytmaning darajasi","(ab)ⁿ = aⁿbⁿ","Har bir ko‘paytuvchi darajaga ko‘tariladi."],
+["Geometriya","To‘g‘ri to‘rtburchak perimetri","P = 2(a + b)","a va b — tomonlar."],
+["Geometriya","To‘g‘ri to‘rtburchak yuzi","S = ab","a va b — tomonlar."],
+["Geometriya","Kvadrat perimetri","P = 4a","a — tomon."],
+["Geometriya","Kvadrat yuzi","S = a²","a — tomon."],
+["Geometriya","Uchburchak perimetri","P = a + b + c","Uch tomon yig‘indisi."],
+["Geometriya","Uchburchak yuzi","S = ah / 2","a — asos, h — balandlik."],
+["Geometriya","Geron formulasi","S = √(p(p−a)(p−b)(p−c))","p — yarim perimetr."],
+["Geometriya","Yarim perimetr","p = (a + b + c) / 2","Uchburchak uchun."],
+["Geometriya","Parallelogram yuzi","S = ah","a — asos, h — balandlik."],
+["Geometriya","Romb yuzi","S = d₁d₂ / 2","d₁ va d₂ — diagonallar."],
+["Geometriya","Trapetsiya yuzi","S = (a + b)h / 2","a va b — asoslar."],
+["Geometriya","Aylana uzunligi","C = 2πr","r — radius."],
+["Geometriya","Doira yuzi","S = πr²","r — radius."],
+["Geometriya","Diametr","d = 2r","Radiusning ikki baravari."],
+["Geometriya","Pifagor teoremasi","c² = a² + b²","To‘g‘ri burchakli uchburchak."],
+["Geometriya","Kub hajmi","V = a³","a — qirra."],
+["Geometriya","Kub sirt yuzi","S = 6a²","To‘liq sirt yuzi."],
+["Geometriya","Parallelepiped hajmi","V = abc","Uch o‘lcham ko‘paytmasi."],
+["Geometriya","Silindr hajmi","V = πr²h","r — radius, h — balandlik."],
+["Geometriya","Silindr yon sirti","S = 2πrh","Yon sirt yuzi."],
+["Geometriya","Konus hajmi","V = πr²h / 3","r — radius, h — balandlik."],
+["Geometriya","Shar hajmi","V = 4πr³ / 3","r — radius."],
+["Geometriya","Shar sirti","S = 4πr²","r — radius."],
+["Geometriya","Konus yon sirti","S = πrl","l — yasovchi."],
+["Geometriya","Prizma hajmi","V = Sₐ · h","Sₐ — asos yuzi."],
+["Geometriya","Piramida hajmi","V = Sₐ · h / 3","Sₐ — asos yuzi."],
+["Geometriya","Muntazam ko‘pburchak ichki burchaklari","(n − 2) · 180°","n — tomonlar soni."],
+["Geometriya","Muntazam ko‘pburchak bitta ichki burchagi","(n − 2) · 180° / n","Barcha ichki burchaklar teng."],
+["Geometriya","Uchburchak burchaklari","α + β + γ = 180°","Ichki burchaklar yig‘indisi."],
+["Geometriya","To‘rtburchak burchaklari","α + β + γ + δ = 360°","Ichki burchaklar yig‘indisi."],
+["Geometriya","Gradus va radian","180° = π rad","Burchak o‘lchovlari."],
+["Trigonometriya","Sinus","sin α = qarshi katet / gipotenuza","To‘g‘ri burchakli uchburchak."],
+["Trigonometriya","Kosinus","cos α = yopishgan katet / gipotenuza","To‘g‘ri burchakli uchburchak."],
+["Trigonometriya","Tangens","tan α = qarshi katet / yopishgan katet","To‘g‘ri burchakli uchburchak."],
+["Trigonometriya","Kotangens","cot α = 1 / tan α","Tangensning teskarisi."],
+["Trigonometriya","Asosiy ayniyat","sin²α + cos²α = 1","Trigonometrik ayniyat."],
+["Trigonometriya","Tangens va sinus-kosinus","tan α = sin α / cos α","cos α ≠ 0."],
+["Trigonometriya","Sinus ikki burchak","sin 2α = 2sin α cos α","Ikki burchak formulasi."],
+["Trigonometriya","Kosinus ikki burchak","cos 2α = cos²α − sin²α","Ikki burchak formulasi."],
+["Trigonometriya","Sinus 30°","sin 30° = 1/2","Maxsus burchak."],
+["Trigonometriya","Kosinus 60°","cos 60° = 1/2","Maxsus burchak."],
+["Funksiyalar","To‘g‘ri chiziq tenglamasi","y = kx + b","k — qiyalik, b — kesishish."],
+["Funksiyalar","Proporsional funksiya","y = kx","k — koeffitsiyent."],
+["Funksiyalar","Kvadratik funksiya","y = ax² + bx + c","a ≠ 0."],
+["Funksiyalar","Funksiya o‘sishi","x₁ < x₂ ⇒ f(x₁) < f(x₂)","O‘suvchi funksiya ta’rifi."],
+["Funksiyalar","Modul","|a| = a (a ≥ 0)","Manfiy bo‘lmagan qiymat."],
+["Funksiyalar","Teskari son","a · 1/a = 1","a ≠ 0."],
+["Ketma-ketlik","Arifmetik progressiya n-hadi","aₙ = a₁ + (n−1)d","d — ayirma."],
+["Ketma-ketlik","Arifmetik progressiya yig‘indisi","Sₙ = n(a₁ + aₙ) / 2","Dastlabki n had yig‘indisi."],
+["Ketma-ketlik","Geometrik progressiya n-hadi","bₙ = b₁qⁿ⁻¹","q — maxraj."],
+["Ketma-ketlik","Geometrik progressiya yig‘indisi","Sₙ = b₁(qⁿ−1)/(q−1)","q ≠ 1."],
+["Statistika","Ehtimollik","P(A) = m / n","Teng imkoniyatli natijalar."],
+["Statistika","Moda","Mo = eng ko‘p takrorlangan qiymat","Eng ko‘p uchraydigan qiymat."],
+["Statistika","Mediana","Me = tartiblangan qator o‘rtasi","Toq yoki juft elementlar soniga qarab."],
+["Statistika","Dispersiya","D = Σ(xᵢ − x̄)² / n","O‘rtacha kvadratik og‘ishning kvadrati."],
+["Statistika","Foiz o‘zgarish","(yangi − eski) / eski · 100%","O‘zgarish foizi."],
+["Fizika bilan bog‘liq","Tezlik","v = s / t","Masofa vaqtga bo‘linadi."],
+["Fizika bilan bog‘liq","Masofa","s = vt","Tezlik va vaqt ko‘paytmasi."],
+["Fizika bilan bog‘liq","Vaqt","t = s / v","Masofa tezlikka bo‘linadi."],
+["Fizika bilan bog‘liq","Zichlik","ρ = m / V","Massa hajmga bo‘linadi."],
+["Fizika bilan bog‘liq","Kuch","F = ma","Nyutonning ikkinchi qonuni."],
+["Fizika bilan bog‘liq","Ish","A = Fs","Kuch yo‘nalishidagi siljish."],
+["Fizika bilan bog‘liq","Quvvat","P = A / t","Ishning vaqtga nisbati."],
+["Fizika bilan bog‘liq","Bosim","p = F / S","Kuch yuzaga bo‘linadi."],
+["Fizika bilan bog‘liq","Temperatura","K = °C + 273.15","Selsiydan Kelvinga o‘tish."],
+["Fizika bilan bog‘liq","Elektr toki","I = q / t","Zaryadning vaqtga nisbati."],
+["Fizika bilan bog‘liq","Om qonuni","U = IR","Kuchlanish, tok va qarshilik."],
+["Fizika bilan bog‘liq","Elektr quvvati","P = UI","Kuchlanish va tok ko‘paytmasi."],
+["Fizika bilan bog‘liq","Mexanik energiya","Eₖ = mv² / 2","Kinetik energiya."],
+["Fizika bilan bog‘liq","Potensial energiya","Eₚ = mgh","Yer sirtiga yaqin holat."],
+["Fizika bilan bog‘liq","To‘lqin tezligi","v = λf","To‘lqin uzunligi va chastota."]
+];
+const formulas = formulaGroups.map((x,i)=>({id:i+1,cat:x[0],name:x[1],expr:x[2],desc:x[3]}));
+
+const tasks = [];
+function add(type,level,q,a,solution){tasks.push({type,level,q,a,solution});}
+for(let i=1;i<=20;i++){
+ const a=i+7,b=(i%9)+2; add("example",i<=10?"easy":"medium",`${a} + ${b} = ?`,a+b,`${a} + ${b} = ${a+b}`);
+}
+for(let i=1;i<=20;i++){
+ const a=i+20,b=(i%8)+3; add("example",i<=10?"easy":"medium",`${a} − ${b} = ?`,a-b,`${a} − ${b} = ${a-b}`);
+}
+for(let i=1;i<=20;i++){
+ const a=(i%10)+2,b=(i%7)+3; add("example",i<=10?"easy":"medium",`${a} × ${b} = ?`,a*b,`${a} × ${b} = ${a*b}`);
+}
+for(let i=1;i<=20;i++){
+ const b=(i%8)+2,a=b*((i%9)+2); add("example",i<=10?"easy":"medium",`${a} ÷ ${b} = ?`,a/b,`${a} ÷ ${b} = ${a/b}`);
+}
+for(let i=1;i<=10;i++){
+ const unit=i+3, count=i+4, total=unit*count;
+ add("problem",i<=5?"easy":"medium",`Bir daftar ${unit} 000 so‘m. ${count} ta daftar qancha turadi?`,total*1000,`${unit} 000 × ${count} = ${total} 000 so‘m.`);
+}
+for(let i=1;i<=10;i++){
+ const speed=i+3,time=(i%5)+2,dist=speed*time;
+ add("problem",i<=5?"easy":"medium",`Velosipedchi ${speed} km/soat tezlikda ${time} soat yurdi. U qancha masofa bosdi?`,dist,`s = v × t = ${speed} × ${time} = ${dist} km.`);
+}
+
+const categoryNames = ["Barchasi",...new Set(formulas.map(f=>f.cat))];
+function renderFormulas(){
+ const query=$("#formulaSearch").value.toLowerCase().trim(), cat=$("#formulaCategory").value;
+ const shown=formulas.filter(f=>(cat==="all"||f.cat===cat)&&`${f.name} ${f.expr} ${f.desc} ${f.cat}`.toLowerCase().includes(query));
+ $("#formulaList").innerHTML=shown.map(f=>`<article class="formula-card reveal-card" tabindex="0" role="button" aria-expanded="false"><div class="formula-top"><span class="formula-name">${f.id}. ${f.name}</span><span class="formula-category">${f.cat}</span></div><div class="reveal-content hidden"><div class="formula-expression">${f.expr}</div><div class="formula-desc">${f.desc}</div></div><div class="tap-hint">${lang==="uz"?"Javobni ko‘rish uchun bosing":"Click to reveal"}</div></article>`).join("");
+ $$("#formulaList .reveal-card").forEach(card=>{
+   const reveal=()=>{const content=card.querySelector(".reveal-content");content.classList.toggle("hidden");card.setAttribute("aria-expanded",String(!content.classList.contains("hidden")));card.querySelector(".tap-hint").textContent=content.classList.contains("hidden")?(lang==="uz"?"Javobni ko‘rish uchun bosing":"Click to reveal"):(lang==="uz"?"Yashirish uchun bosing":"Click to hide");};
+   card.addEventListener("click",reveal);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal();}});
+ });
+ $("#formulaEmpty").classList.toggle("hidden",shown.length!==0);
+ $("#formulaTotal").textContent=shown.length;
+}
+function initCategories(){
+ $("#formulaCategory").innerHTML=`<option value="all">${lang==="uz"?"Barcha mavzular":"All topics"}</option>`+categoryNames.slice(1).map(c=>`<option value="${c}">${c}</option>`).join("");
+}
+function filteredTasks(){
+ const type=$("#taskType").value,level=$("#taskLevel").value;
+ return tasks.map((t,i)=>({...t,index:i})).filter(t=>(type==="all"||t.type===type)&&(level==="all"||t.level===level));
+}
+function renderTask(){
+ const list=filteredTasks(); if(!list.length)return;
+ if(current>=list.length)current=0;
+ const t=list[current],tr=translations[lang];
+ $("#taskNumber").textContent=`${current+1} / ${list.length}`;
+ $("#taskBadge").textContent=t.type==="example"?tr.example:tr.problem;
+ $("#taskQuestion").textContent=t.q;
+ $("#taskHint").textContent="";
+ $("#taskQuestion").classList.add("clickable-question");
+ $("#taskQuestion").title=lang==="uz"?"Javobni ko‘rish uchun bosing":"Click to reveal the answer";
+ $("#taskQuestion").onclick=()=>revealTaskAnswer(t);
+ $("#answerInput").value="";
+ $("#feedback").textContent="";$("#feedback").className="feedback";
+ $("#taskProgress").textContent=`${answered.size} / 100`;
+ $("#progressBar").style.width=`${answered.size}%`;
+ $("#prevBtn").disabled=current===0;$("#prevBtn").style.opacity=current===0?".45":"1";
+ $("#nextBtn").disabled=current===list.length-1;$("#nextBtn").style.opacity=current===list.length-1?".45":"1";
+ $("#checkBtn").dataset.answer=t.a;$("#checkBtn").dataset.solution=t.solution;$("#checkBtn").dataset.index=t.index;
+}
+function revealTaskAnswer(t){
+ const box=$("#feedback");
+ box.className="feedback";
+ box.textContent=`${translations[lang].solution} ${t.a}. ${t.solution}`;
+}
+function checkAnswer(){
+ const val=$("#answerInput").value;
+ if(val===""){ $("#feedback").textContent=lang==="uz"?"Avval javob kiriting.":"Enter an answer first.";return;}
+ const t=tasks[Number($("#checkBtn").dataset.index)],correct=Math.abs(Number(val)-t.a)<0.000001;
+ const box=$("#feedback");box.className=`feedback ${correct?"correct":"wrong"}`;
+ box.textContent=correct?translations[lang].correct:`${translations[lang].wrong} ${translations[lang].solution} ${t.a}. ${t.solution}`;
+ if(correct){answered.add(t.id);$("#taskProgress").textContent=`${answered.size} / 100`;$("#progressBar").style.width=`${answered.size}%`;}
+}
+function setLanguage(){
+ document.documentElement.lang=lang;
+ $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k];});
+ $$("[data-placeholder]").forEach(el=>{el.placeholder=translations[lang][el.dataset.placeholder];});
+ initCategories();renderFormulas();renderTask();localStorage.setItem("sm-lang",lang);
+}
+$$(".tab").forEach(btn=>btn.addEventListener("click",()=>{$$(".tab").forEach(b=>b.classList.toggle("active",b===btn));$$(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));}));
+$("#formulaSearch").addEventListener("input",renderFormulas);
+$("#formulaCategory").addEventListener("change",renderFormulas);
+$("#taskType").addEventListener("change",()=>{current=0;renderTask();});
+$("#taskLevel").addEventListener("change",()=>{current=0;renderTask();});
+$("#checkBtn").addEventListener("click",checkAnswer);
+$("#answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});
+$("#prevBtn").addEventListener("click",()=>{if(current>0){current--;renderTask();}});
+$("#nextBtn").addEventListener("click",()=>{const list=filteredTasks();if(current<list.length-1){current++;renderTask();}});
+$("#langBtn").addEventListener("click",()=>{lang=lang==="uz"?"en":"uz";setLanguage();});
+$("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("sm-theme",document.body.classList.contains("dark")?"dark":"light");});
+if(localStorage.getItem("sm-theme")==="dark")document.body.classList.add("dark");
+setLanguage();\n  </script>
+</body>
+</html>
